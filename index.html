@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naoufal Tiraoui – Développeur Full Stack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#F1EEFF;--card:#FFFFFF;--ink:#12123A;--muted:#4A4A78;--bd:#12123A;--blue:#2B2BE8;--coral:#FF5C39;--mint:#5BE3B0;--sun:#FFD23F;--lilac:#C9BFFF;--fixed:#12123A;
+--d:"Unbounded","Trebuchet MS",system-ui,sans-serif;--b:"Figtree","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E0D2B;--card:#1A1948;--ink:#F1EEFF;--muted:#B8B4EA;--bd:#F1EEFF;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E0D2B;--card:#1A1948;--ink:#F1EEFF;--muted:#B8B4EA;--bd:#F1EEFF;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.08rem/1.65 var(--b)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:11}
+.nav{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+.nav .w{display:flex;justify-content:space-between;align-items:center;gap:16px;height:58px}
+.logo{font:800 .95rem var(--d);text-decoration:none}
+.nav nav{display:flex;gap:20px;align-items:center;overflow-x:auto}
+.nav nav a{text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+.nav nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--coral);text-underline-offset:6px}
+#theme{border:2px solid var(--bd);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;font:600 .85rem var(--b);cursor:pointer}
+.hero{background:var(--blue);color:#fff;border-bottom:2px solid var(--bd);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:88px}
+.hero h1{font:800 clamp(2.3rem,6vw,4.4rem)/1.02 var(--d);letter-spacing:-.03em;margin:0 0 24px}
+.hero .role{display:inline-block;background:var(--sun);color:var(--fixed);font:700 1rem var(--b);padding:6px 16px;border-radius:999px;border:2px solid var(--fixed);margin:0 0 22px}
+.hero p.lead{max-width:52ch;font-size:1.15rem;margin:0 0 32px;color:#EDEBFF}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:13px 24px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--fixed);box-shadow:5px 5px 0 var(--fixed);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--fixed)}
+.btn.a{background:var(--mint);color:var(--fixed)}.btn.b{background:#fff;color:var(--fixed)}
+.stack{position:relative;height:370px}
+.slab{position:absolute;left:0;right:0;height:124px;border:2px solid var(--fixed);border-radius:20px;box-shadow:7px 7px 0 var(--fixed);padding:0 26px;color:var(--fixed);display:flex;flex-direction:column;justify-content:center;animation:drop .8s cubic-bezier(.2,.9,.25,1) both}
+.slab b{font:800 1.15rem var(--d)}.slab span{font-weight:600;margin-top:4px}
+.s1{top:0;background:var(--mint);transform:rotate(-3deg)}
+.s2{top:122px;background:var(--sun);transform:translateX(26px) rotate(2deg);animation-delay:.15s}
+.s3{top:244px;background:var(--coral);transform:translateX(-6px) rotate(-1.5deg);animation-delay:.3s}
+@keyframes drop{from{translate:0 -60px;opacity:0}}
+section{padding:72px 0}
+h2{font:800 clamp(1.6rem,4vw,2.4rem)/1.1 var(--d);letter-spacing:-.02em;margin:0 0 36px}
+h2::after{content:"";display:block;width:84px;height:10px;background:var(--coral);border:2px solid var(--bd);border-radius:999px;margin-top:14px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:20px;box-shadow:6px 6px 0 var(--bd);padding:24px 26px}
+.card h3{font:700 1.1rem var(--d);margin:0 0 10px;line-height:1.3}
+.about .card{text-align:center;padding:40px 32px}
+.about p{margin:0 auto;max-width:72ch;font-size:1.15rem}
+.facts{list-style:none;margin:0;padding:24px 26px;display:grid;gap:14px}
+.facts b{display:block;font:700 .85rem var(--b);color:var(--muted)}
+.xp{display:grid;gap:26px}
+.job{--c:var(--sun);border-left:14px solid var(--c)}
+.job:nth-child(2){--c:var(--mint)}.job:nth-child(3){--c:var(--coral)}.job:nth-child(4){--c:var(--lilac)}
+.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.date{background:var(--c);color:var(--fixed);font-weight:700;font-size:.9rem;padding:3px 12px;border-radius:999px;border:2px solid var(--bd)}
+.where{color:var(--muted);font-weight:600;margin:0 0 12px}
+.job ul{margin:0;padding-left:20px;max-width:80ch}.job li{padding-bottom:5px}
+.tint{background:var(--lilac);color:var(--fixed);border-top:2px solid var(--bd);border-bottom:2px solid var(--bd)}
+:root[data-theme="dark"] .tint,:root:not([data-theme="light"]) .tint{--x:0}
+.tint.mint{background:var(--mint)}
+.tint.sun{background:var(--sun)}
+.tint.coral{background:var(--coral)}
+.tint.coral h2::after{background:#fff}
+.tint+.tint{border-top:0}
+.tint .where,.tint .edu p{color:#4A4A78}
+.tint h2{color:var(--fixed)}.tint h2::after{border-color:var(--fixed)}
+.tint .card{color:#12123A;background:#fff;border-color:#12123A;box-shadow:6px 6px 0 #12123A}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--k,var(--sun));color:var(--fixed);font-weight:700;font-size:.92rem;border:2px solid var(--fixed);border-radius:10px;padding:2px 11px}
+.k1{--k:var(--coral)}.k2{--k:var(--blue)}.k2 li,.k2.chips li{color:#fff}.k3{--k:var(--mint)}.k4{--k:var(--sun)}.k5{--k:var(--lilac)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.proj .card{display:flex;flex-direction:column;gap:14px}.proj p{margin:0;color:var(--muted)}
+.proj .card:nth-child(1){background:var(--mint)}.proj .card:nth-child(2){background:var(--sun)}.proj .card:nth-child(3){background:var(--lilac)}.proj .card:nth-child(4){background:var(--coral)}
+.proj .card,.proj .card p{color:var(--fixed)}.proj .chips li{background:#fff}
+@media (min-width:900px){.proj .card:nth-child(odd){transform:rotate(-.8deg)}.proj .card:nth-child(even){transform:rotate(.8deg)}}
+.two{display:block}
+.edu{display:grid;gap:22px}.edu p{margin:0;color:var(--muted)}
+.contact{background:var(--blue);color:#fff;border-top:2px solid var(--bd)}
+.contact h2{color:#fff}.contact h2::after{background:var(--sun);border-color:var(--fixed)}
+.contact p{max-width:52ch;font-size:1.15rem;margin:0 0 30px;color:#EDEBFF}
+footer{padding:26px 0 34px;border-top:2px solid var(--bd);color:var(--muted);font-weight:600}
+@media (max-width:820px){.hero .w,.about,.two{grid-template-columns:1fr}.hero .w{padding-top:48px;padding-bottom:56px}.stack{height:360px;margin-right:16px}.nav nav a:nth-child(n+4){display:none}section{padding:52px 0}}
+@media (prefers-reduced-motion:reduce){.slab{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w">
+<a class="logo" href="#top">N. Tiraoui</a>
+<nav aria-label="Navigation principale"><a href="#apropos">À propos</a><a href="#experience">Expérience</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#formation">Formation</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Changer de thème">Thème</button></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="w">
+<div>
+<p class="role">Développeur Full Stack</p>
+<h1>Naoufal<br>Tiraoui</h1>
+<p class="lead">Je construis des applications du serveur à l’écran : API Java Spring Boot solides, interfaces Angular et React claires. Master en Data Science et IA.</p>
+<div class="btns"><a class="btn a" href="#projets">Voir mes projets</a><a class="btn b" href="#contact">Me contacter</a></div>
+</div>
+<div class="stack" aria-label="Les trois couches que je maîtrise">
+<div class="slab s1"><b>Interface</b><span>Angular · React · TypeScript</span></div>
+<div class="slab s2"><b>Services</b><span>Java · Spring Boot · API REST</span></div>
+<div class="slab s3"><b>Données et IA</b><span>PostgreSQL · Python · Machine Learning</span></div>
+</div>
+</div></div>
+
+<section id="apropos"><div class="w">
+<h2>À propos</h2>
+<div class="about">
+<div class="card"><p>J’ai fait mon stage chez Société Générale sur des applications internes : API REST, interfaces React, tests JUnit et pipeline GitLab CI/CD. J’aime les revues de code, le pair programming et l’amélioration continue. J’utilise l’IA générative, comme GitHub Copilot, pour aller plus vite sur le code, les tests et la documentation, sans perdre la main sur la qualité.</p></div>
+</div>
+</div></section>
+
+<section id="experience" class="tint"><div class="w">
+<h2>Expérience</h2>
+<div class="xp">
+<article class="card job"><div class="top"><h3>Stagiaire Développeur Full Stack</h3><span class="date">07/2025 – 12/2025</span></div><p class="where">Société Générale, Fontenay-sous-Bois</p>
+<ul><li>API REST en Java Spring Boot pour des applications internes, pour mieux faire communiquer les services.</li><li>Interfaces web dynamiques avec React.js pour une meilleure expérience utilisateur.</li><li>Tests unitaires (JUnit) et automatisés : code plus fiable et plus facile à maintenir.</li><li>Pipeline GitLab CI/CD configuré et maintenu : déploiements plus rapides, livraisons plus fréquentes.</li><li>Revues de code et pair programming dans une équipe pluridisciplinaire Agile Scrum.</li></ul></article>
+<article class="card job"><div class="top"><h3>Responsable Informatique</h3><span class="date">03/2023 – 08/2023</span></div><p class="where">SETREL, Casablanca</p>
+<ul><li>Gestion et optimisation du système informatique, pour assurer la continuité du travail des équipes.</li><li>Résolution d’incidents critiques : meilleure disponibilité et meilleures performances.</li><li>Suivi des besoins techniques et coordination des interventions.</li></ul></article>
+<article class="card job"><div class="top"><h3>Développeur Full Stack, stage de fin d’études</h3><span class="date">04/2018 – 09/2018</span></div><p class="where">NextApps, Casablanca</p>
+<ul><li>Application web complète de gestion hôtelière : Java JEE, Spring Boot, Spring Security et Angular.</li><li>Fonctionnalités de gestion des réservations, des chambres et des clients.</li></ul></article>
+<article class="card job"><div class="top"><h3>Stagiaire Développeur</h3><span class="date">07/2017 – 08/2017</span></div><p class="where">Office Chérifien des Phosphates, Casablanca</p>
+<ul><li>Application de gestion des stagiaires (Spring Boot / Angular), de la conception à la mise en production.</li></ul></article>
+</div>
+</div></section>
+
+<section id="formation" class="tint mint"><div class="w">
+<h2>Formation</h2>
+<div class="two">
+<div class="card edu">
+<div><h3>Master Expert en Systèmes d’Information</h3><p>Ecole-IT, Orléans · 10/2023 – 07/2025<br>Spécialité Data Science et Intelligence Artificielle</p></div>
+<div><h3>Ingénierie Logicielle et Développement Web</h3><p>Institut Supérieur d’Ingénierie et des Affaires, El Jadida · 10/2016 – 07/2018</p></div>
+<div><h3>Licence Ingénierie des Systèmes Informatiques</h3><p>Institut Supérieur d’Ingénierie et des Affaires, El Jadida · 10/2014 – 07/2016</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="competences"><div class="w">
+<h2>Compétences</h2>
+<div class="grid">
+<div class="card"><h3>Backend</h3><ul class="chips k1"><li>Java</li><li>Java JEE</li><li>Spring Boot</li><li>Spring Security</li><li>API REST</li><li>Python</li></ul></div>
+<div class="card"><h3>Frontend</h3><ul class="chips k2"><li>Angular</li><li>React</li><li>TypeScript</li><li>JavaScript</li></ul></div>
+<div class="card"><h3>Bases de données</h3><ul class="chips k3"><li>MySQL</li><li>PostgreSQL</li></ul></div>
+<div class="card"><h3>DevOps</h3><ul class="chips k4"><li>Docker</li><li>CI/CD</li><li>Jenkins</li><li>Git</li></ul></div>
+<div class="card"><h3>IA et outils</h3><ul class="chips k5"><li>GitHub Copilot</li><li>Claude</li><li>OpenCV</li></ul></div>
+</div>
+</div></section>
+
+<section id="savoir-etre" class="tint sun"><div class="w">
+<h2>Savoir-être et centres d’intérêt</h2>
+<div class="grid">
+<div class="card"><h3>Savoir-être</h3><ul class="chips k4"><li>Travail en équipe</li><li>Communication</li><li>Adaptabilité</li><li>Esprit d’analyse</li><li>Apprentissage rapide</li></ul></div>
+<div class="card"><h3>Centres d’intérêt</h3><ul class="chips k4"><li>Musique</li><li>Gaming</li><li>Voyage</li></ul></div>
+</div>
+</div></section>
+
+<section id="projets" class="tint"><div class="w">
+<h2>Projets personnels</h2>
+<div class="proj">
+<div class="card"><h3>IA Santé : détection de tumeurs</h3><p>Modèle de deep learning qui détecte les tumeurs pulmonaires.</p><ul class="chips"><li>Python</li><li>Deep learning</li></ul></div>
+<div class="card"><h3>Détection d’accidents en temps réel</h3><p>Modèle YOLOv8 / CNN qui repère les accidents dans un flux vidéo.</p><ul class="chips"><li>Python</li><li>OpenCV</li><li>YOLOv8</li></ul></div>
+<div class="card"><h3>Prédiction sportive</h3><p>Prédiction de résultats sportifs avec un modèle Random Forest.</p><ul class="chips"><li>Machine Learning</li><li>Random Forest</li></ul></div>
+<div class="card"><h3>Gestion de stock</h3><p>Application web de gestion de stock avec API sécurisée.</p><ul class="chips"><li>Java JEE</li><li>Spring Boot</li><li>Angular</li></ul></div>
+</div>
+</div></section>
+
+<section id="contact" class="contact"><div class="w">
+<h2>Travaillons ensemble</h2>
+<p>Je cherche un poste de développeur Full Stack. Écrivez-moi, je réponds vite.</p>
+<div class="btns"><a class="btn a" href="mailto:tiraoui.naoufal93@gmail.com">tiraoui.naoufal93@gmail.com</a><a class="btn b" href="https://www.linkedin.com/in/naoufal-tiraoui" target="_blank" rel="noopener">Profil LinkedIn</a></div>
+</div></section>
+</main>
+<footer><div class="w">© 2026 Naoufal Tiraoui</div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+b.addEventListener('click',function(){var d=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',d==='dark'?'light':'dark');});})();
+</script>
+</body>
+</html>
