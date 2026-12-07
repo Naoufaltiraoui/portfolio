@@ -2,182 +2,442 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Naoufal Tiraoui – Développeur Full Stack</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naoufal Tiraoui — Développeur Full Stack</title>
+<meta name="claude:search" content="Portfolio 3D d'un développeur Full Stack Java / Spring Boot / Angular / React. Un fond Three.js en wireframe et particules qu'on traverse en scrollant, une section pipeline CI/CD animée, un parcours, des compétences et des projets en cartes inclinables. Bilingue FR/EN, thème sombre néon.">
+<meta name="theme-color" content="#07080d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F1EEFF;--card:#FFFFFF;--ink:#12123A;--muted:#4A4A78;--bd:#12123A;--blue:#2B2BE8;--coral:#FF5C39;--mint:#5BE3B0;--sun:#FFD23F;--lilac:#C9BFFF;--fixed:#12123A;
---d:"Unbounded","Trebuchet MS",system-ui,sans-serif;--b:"Figtree","Segoe UI",system-ui,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E0D2B;--card:#1A1948;--ink:#F1EEFF;--muted:#B8B4EA;--bd:#F1EEFF;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0E0D2B;--card:#1A1948;--ink:#F1EEFF;--muted:#B8B4EA;--bd:#F1EEFF;color-scheme:dark}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.08rem/1.65 var(--b)}
+:root{--bg:#07080d;--panel:rgba(16,18,28,.62);--line:rgba(255,255,255,.09);--tx:#e8eaf2;--mut:#9aa0b4;--a:#2dd4bf;--b:#8b5cf6;--ok:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.65 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
-.w{max-width:1080px;margin:0 auto;padding:0 24px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:11}
-.nav{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
-.nav .w{display:flex;justify-content:space-between;align-items:center;gap:16px;height:58px}
-.logo{font:800 .95rem var(--d);text-decoration:none}
-.nav nav{display:flex;gap:20px;align-items:center;overflow-x:auto}
-.nav nav a{text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
-.nav nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--coral);text-underline-offset:6px}
-#theme{border:2px solid var(--bd);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;font:600 .85rem var(--b);cursor:pointer}
-.hero{background:var(--blue);color:#fff;border-bottom:2px solid var(--bd);overflow:hidden}
-.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:88px}
-.hero h1{font:800 clamp(2.3rem,6vw,4.4rem)/1.02 var(--d);letter-spacing:-.03em;margin:0 0 24px}
-.hero .role{display:inline-block;background:var(--sun);color:var(--fixed);font:700 1rem var(--b);padding:6px 16px;border-radius:999px;border:2px solid var(--fixed);margin:0 0 22px}
-.hero p.lead{max-width:52ch;font-size:1.15rem;margin:0 0 32px;color:#EDEBFF}
-.btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-block;padding:13px 24px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--fixed);box-shadow:5px 5px 0 var(--fixed);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--fixed)}
-.btn.a{background:var(--mint);color:var(--fixed)}.btn.b{background:#fff;color:var(--fixed)}
-.stack{position:relative;height:370px}
-.slab{position:absolute;left:0;right:0;height:124px;border:2px solid var(--fixed);border-radius:20px;box-shadow:7px 7px 0 var(--fixed);padding:0 26px;color:var(--fixed);display:flex;flex-direction:column;justify-content:center;animation:drop .8s cubic-bezier(.2,.9,.25,1) both}
-.slab b{font:800 1.15rem var(--d)}.slab span{font-weight:600;margin-top:4px}
-.s1{top:0;background:var(--mint);transform:rotate(-3deg)}
-.s2{top:122px;background:var(--sun);transform:translateX(26px) rotate(2deg);animation-delay:.15s}
-.s3{top:244px;background:var(--coral);transform:translateX(-6px) rotate(-1.5deg);animation-delay:.3s}
-@keyframes drop{from{translate:0 -60px;opacity:0}}
-section{padding:72px 0}
-h2{font:800 clamp(1.6rem,4vw,2.4rem)/1.1 var(--d);letter-spacing:-.02em;margin:0 0 36px}
-h2::after{content:"";display:block;width:84px;height:10px;background:var(--coral);border:2px solid var(--bd);border-radius:999px;margin-top:14px}
-.card{background:var(--card);border:2px solid var(--bd);border-radius:20px;box-shadow:6px 6px 0 var(--bd);padding:24px 26px}
-.card h3{font:700 1.1rem var(--d);margin:0 0 10px;line-height:1.3}
-.about .card{text-align:center;padding:40px 32px}
-.about p{margin:0 auto;max-width:72ch;font-size:1.15rem}
-.facts{list-style:none;margin:0;padding:24px 26px;display:grid;gap:14px}
-.facts b{display:block;font:700 .85rem var(--b);color:var(--muted)}
-.xp{display:grid;gap:26px}
-.job{--c:var(--sun);border-left:14px solid var(--c)}
-.job:nth-child(2){--c:var(--mint)}.job:nth-child(3){--c:var(--coral)}.job:nth-child(4){--c:var(--lilac)}
-.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
-.date{background:var(--c);color:var(--fixed);font-weight:700;font-size:.9rem;padding:3px 12px;border-radius:999px;border:2px solid var(--bd)}
-.where{color:var(--muted);font-weight:600;margin:0 0 12px}
-.job ul{margin:0;padding-left:20px;max-width:80ch}.job li{padding-bottom:5px}
-.tint{background:var(--lilac);color:var(--fixed);border-top:2px solid var(--bd);border-bottom:2px solid var(--bd)}
-:root[data-theme="dark"] .tint,:root:not([data-theme="light"]) .tint{--x:0}
-.tint.mint{background:var(--mint)}
-.tint.sun{background:var(--sun)}
-.tint.coral{background:var(--coral)}
-.tint.coral h2::after{background:#fff}
-.tint+.tint{border-top:0}
-.tint .where,.tint .edu p{color:#4A4A78}
-.tint h2{color:var(--fixed)}.tint h2::after{border-color:var(--fixed)}
-.tint .card{color:#12123A;background:#fff;border-color:#12123A;box-shadow:6px 6px 0 #12123A}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{background:var(--k,var(--sun));color:var(--fixed);font-weight:700;font-size:.92rem;border:2px solid var(--fixed);border-radius:10px;padding:2px 11px}
-.k1{--k:var(--coral)}.k2{--k:var(--blue)}.k2 li,.k2.chips li{color:#fff}.k3{--k:var(--mint)}.k4{--k:var(--sun)}.k5{--k:var(--lilac)}
-.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
-.proj .card{display:flex;flex-direction:column;gap:14px}.proj p{margin:0;color:var(--muted)}
-.proj .card:nth-child(1){background:var(--mint)}.proj .card:nth-child(2){background:var(--sun)}.proj .card:nth-child(3){background:var(--lilac)}.proj .card:nth-child(4){background:var(--coral)}
-.proj .card,.proj .card p{color:var(--fixed)}.proj .chips li{background:#fff}
-@media (min-width:900px){.proj .card:nth-child(odd){transform:rotate(-.8deg)}.proj .card:nth-child(even){transform:rotate(.8deg)}}
-.two{display:block}
-.edu{display:grid;gap:22px}.edu p{margin:0;color:var(--muted)}
-.contact{background:var(--blue);color:#fff;border-top:2px solid var(--bd)}
-.contact h2{color:#fff}.contact h2::after{background:var(--sun);border-color:var(--fixed)}
-.contact p{max-width:52ch;font-size:1.15rem;margin:0 0 30px;color:#EDEBFF}
-footer{padding:26px 0 34px;border-top:2px solid var(--bd);color:var(--muted);font-weight:600}
-@media (max-width:820px){.hero .w,.about,.two{grid-template-columns:1fr}.hero .w{padding-top:48px;padding-bottom:56px}.stack{height:360px;margin-right:16px}.nav nav a:nth-child(n+4){display:none}section{padding:52px 0}}
-@media (prefers-reduced-motion:reduce){.slab{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.mono{font-family:'JetBrains Mono',monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
-<header class="nav"><div class="w">
-<a class="logo" href="#top">N. Tiraoui</a>
-<nav aria-label="Navigation principale"><a href="#apropos">À propos</a><a href="#experience">Expérience</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#formation">Formation</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Changer de thème">Thème</button></nav>
-</div></header>
 
-<main id="top">
-<div class="hero"><div class="w">
-<div>
-<p class="role">Développeur Full Stack</p>
-<h1>Naoufal<br>Tiraoui</h1>
-<p class="lead">Je construis des applications du serveur à l’écran : API Java Spring Boot solides, interfaces Angular et React claires. Master en Data Science et IA.</p>
-<div class="btns"><a class="btn a" href="#projets">Voir mes projets</a><a class="btn b" href="#contact">Me contacter</a></div>
-</div>
-<div class="stack" aria-label="Les trois couches que je maîtrise">
-<div class="slab s1"><b>Interface</b><span>Angular · React · TypeScript</span></div>
-<div class="slab s2"><b>Services</b><span>Java · Spring Boot · API REST</span></div>
-<div class="slab s3"><b>Données et IA</b><span>PostgreSQL · Python · Machine Learning</span></div>
-</div>
-</div></div>
+<style>
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:linear-gradient(var(--bg),transparent);backdrop-filter:blur(6px)}
+nav .logo{font-weight:700;letter-spacing:.02em;text-decoration:none}
+nav .logo b{color:var(--a)}
+nav ul{display:flex;gap:18px;list-style:none;padding:0}
+nav ul a{font-size:13px;color:var(--mut);text-decoration:none;transition:color .2s}
+nav ul a:hover{color:var(--tx)}
+.lang{font:600 12px 'JetBrains Mono',monospace;color:var(--tx);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.lang:hover{border-color:var(--a);color:var(--a)}
+@media(max-width:760px){nav ul{display:none}}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:20;background:#fff;color:#000;padding:6px 10px}
+</style>
+<nav>
+  <a class="logo" href="#top">naoufal<b>.</b>dev</a>
+  <ul>
+    <li><a href="#about" data-en="About">À propos</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#experience" data-en="Experience">Parcours</a></li>
+    <li><a href="#skills" data-en="Skills">Compétences</a></li>
+    <li><a href="#projects" data-en="Projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="lang" id="lang" aria-label="Changer de langue / Switch language">EN</button>
+</nav>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#about">Aller au contenu</a>
 
-<section id="apropos"><div class="w">
-<h2>À propos</h2>
-<div class="about">
-<div class="card"><p>J’ai fait mon stage chez Société Générale sur des applications internes : API REST, interfaces React, tests JUnit et pipeline GitLab CI/CD. J’aime les revues de code, le pair programming et l’amélioration continue. J’utilise l’IA générative, comme GitHub Copilot, pour aller plus vite sur le code, les tests et la documentation, sans perdre la main sur la qualité.</p></div>
+<header id="top">
+<style>
+#top{min-height:100vh;display:flex;align-items:center}
+#top .wrap{width:100%}
+.eyebrow{font:400 13px 'JetBrains Mono',monospace;color:var(--a);letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(44px,9vw,104px);line-height:1;letter-spacing:-.03em;margin:14px 0 10px;max-width:9em}
+h1 span{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(18px,2.6vw,26px);color:var(--mut);max-width:30em}
+.role b{color:var(--tx);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 8px 30px -10px var(--a)}
+.btn.pri{background:linear-gradient(100deg,var(--a),var(--b));color:#06070b;border:0;font-weight:700}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font:12px 'JetBrains Mono',monospace;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll i{width:1px;height:34px;background:linear-gradient(var(--a),transparent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+</style>
+  <div class="wrap">
+    <p class="eyebrow" data-en="Paris · Full Stack Developer">Paris · Développeur Full Stack</p>
+    <h1>Naoufal <span>Tiraoui</span></h1>
+    <p class="role" data-en="I build <b>reliable APIs</b> and <b>smooth interfaces</b> — Java, Spring Boot, Angular &amp; React — with CI/CD that ships often.">Je conçois des <b>API fiables</b> et des <b>interfaces fluides</b> — Java, Spring Boot, Angular &amp; React — avec une CI/CD qui livre souvent.</p>
+    <div class="cta">
+      <a class="btn pri" href="#contact" data-en="Get in touch">Me contacter</a>
+      <a class="btn" href="#projects" data-en="See projects">Voir les projets</a>
+    </div>
+  </div>
+  <div class="scroll"><span>Scroll</span><i></i></div>
+</header>
+
+<main id="main">
+<style>
+section{padding:110px 0 40px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
+.sec-h small{font:400 13px 'JetBrains Mono',monospace;color:var(--a)}
+h2{font-size:clamp(28px,4.4vw,46px);letter-spacing:-.02em;line-height:1.1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+</style>
+
+<section id="about"><div class="wrap">
+<style>
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.about .panel{padding:28px}
+.about p{color:#c9cde0}
+.facts{list-style:none;padding:0;display:grid;gap:14px}
+.facts li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.facts i{font:normal 600 11px 'JetBrains Mono',monospace;color:var(--a);border:1px solid var(--line);border-radius:6px;padding:3px 6px;min-width:44px;text-align:center}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+</style>
+<div class="sec-h reveal"><small>01</small><h2 data-en="About">À propos</h2></div>
+<div class="about reveal">
+  <div class="panel">
+    <p data-en="Graduate of a Master’s in Information Systems (Data Science &amp; AI specialisation), with hands-on Java / Angular full-stack experience at Société Générale as an intern. Used to Agile Scrum, code reviews and continuous improvement, I contribute to technical design and to the reliability of what goes to production. I use generative AI tools responsibly to speed up development, testing and documentation.">Diplômé d’un Master Expert en Systèmes d’Information (spécialité Data Science et IA), avec une expérience en développement Full Stack Java / Angular chez Société Générale en tant que stagiaire. Habitué aux environnements Agile Scrum, aux revues de code et à l’amélioration continue, je contribue à la conception technique et à la fiabilité des solutions mises en production. J’intègre les outils d’IA générative de manière responsable pour accélérer le développement, les tests et la documentation.</p>
+  </div>
+  <div class="panel"><ul class="facts" style="padding:28px">
+    <li><i>FR</i><span data-en="Paris, France">Paris, France</span></li>
+    <li><i>EDU</i><span data-en="Master’s, Data Science &amp; AI (2025)">Master Data Science &amp; IA (2025)</span></li>
+    <li><i>LANG</i><span data-en="French &amp; English — fluent">Français &amp; anglais — courant</span></li>
+    <li><i>WAY</i><span>Agile Scrum · Code review · Pair programming</span></li>
+  </ul></div>
 </div>
 </div></section>
 
-<section id="experience" class="tint"><div class="w">
-<h2>Expérience</h2>
-<div class="xp">
-<article class="card job"><div class="top"><h3>Stagiaire Développeur Full Stack</h3><span class="date">07/2025 – 12/2025</span></div><p class="where">Société Générale, Fontenay-sous-Bois</p>
-<ul><li>API REST en Java Spring Boot pour des applications internes, pour mieux faire communiquer les services.</li><li>Interfaces web dynamiques avec React.js pour une meilleure expérience utilisateur.</li><li>Tests unitaires (JUnit) et automatisés : code plus fiable et plus facile à maintenir.</li><li>Pipeline GitLab CI/CD configuré et maintenu : déploiements plus rapides, livraisons plus fréquentes.</li><li>Revues de code et pair programming dans une équipe pluridisciplinaire Agile Scrum.</li></ul></article>
-<article class="card job"><div class="top"><h3>Responsable Informatique</h3><span class="date">03/2023 – 08/2023</span></div><p class="where">SETREL, Casablanca</p>
-<ul><li>Gestion et optimisation du système informatique, pour assurer la continuité du travail des équipes.</li><li>Résolution d’incidents critiques : meilleure disponibilité et meilleures performances.</li><li>Suivi des besoins techniques et coordination des interventions.</li></ul></article>
-<article class="card job"><div class="top"><h3>Développeur Full Stack, stage de fin d’études</h3><span class="date">04/2018 – 09/2018</span></div><p class="where">NextApps, Casablanca</p>
-<ul><li>Application web complète de gestion hôtelière : Java JEE, Spring Boot, Spring Security et Angular.</li><li>Fonctionnalités de gestion des réservations, des chambres et des clients.</li></ul></article>
-<article class="card job"><div class="top"><h3>Stagiaire Développeur</h3><span class="date">07/2017 – 08/2017</span></div><p class="where">Office Chérifien des Phosphates, Casablanca</p>
-<ul><li>Application de gestion des stagiaires (Spring Boot / Angular), de la conception à la mise en production.</li></ul></article>
+<section id="pipeline"><div class="wrap">
+<style>
+.pipe{padding:26px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.stage{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.02);transition:border-color .3s,box-shadow .3s}
+.stage .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.stage h3{font-size:17px}
+.stage code{display:block;font:12px 'JetBrains Mono',monospace;color:var(--mut);margin-bottom:12px}
+.st{font:600 11px 'JetBrains Mono',monospace;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+.stage.run{border-color:var(--warn);box-shadow:0 0 30px -12px var(--warn)}
+.stage.run .st{color:var(--warn);border-color:var(--warn)}
+.stage.ok{border-color:rgba(74,222,128,.5)}
+.stage.ok .st{color:var(--ok);border-color:var(--ok)}
+.stage.ok .bar b{background:var(--ok)}
+.dur{font:12px 'JetBrains Mono',monospace;color:var(--mut);margin-top:8px}
+.log{margin-top:16px;background:#05060a;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:12.5px/1.7 'JetBrains Mono',monospace;color:#b7bdd6;height:170px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.log .ok{color:var(--ok)}.log .k{color:var(--a)}
+.pbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.pbar span{font:13px 'JetBrains Mono',monospace;color:var(--mut)}
+.pbar button{font:600 13px 'JetBrains Mono',monospace;color:var(--tx);background:transparent;border:1px solid var(--a);border-radius:10px;padding:9px 16px;cursor:pointer;transition:background .2s}
+.pbar button:hover:not(:disabled){background:rgba(45,212,191,.14)}
+.pbar button:disabled{opacity:.45;cursor:wait}
+@media(max-width:700px){.stages{grid-template-columns:1fr}}
+</style>
+<div class="sec-h reveal"><small>02</small><h2>Pipeline</h2></div>
+<p class="reveal" style="color:var(--mut);margin:-14px 0 22px;max-width:40em" data-en="How I ship: build, test, deploy — the kind of GitLab CI/CD pipeline I set up and maintained at Société Générale. Hit rerun.">Ma façon de livrer : build, test, déploiement — le genre de pipeline GitLab CI/CD que j’ai configuré et maintenu chez Société Générale. Relance-le.</p>
+<div class="panel pipe reveal" id="pipe">
+  <div class="stages">
+    <div class="stage" data-s="0"><div class="top"><h3>Build</h3><span class="st">—</span></div><code>mvn -B clean package</code><div class="bar"><b></b></div><div class="dur">—</div></div>
+    <div class="stage" data-s="1"><div class="top"><h3>Test</h3><span class="st">—</span></div><code>mvn verify  # JUnit</code><div class="bar"><b></b></div><div class="dur">—</div></div>
+    <div class="stage" data-s="2"><div class="top"><h3>Deploy</h3><span class="st">—</span></div><code>gitlab-ci → docker → env</code><div class="bar"><b></b></div><div class="dur">—</div></div>
+  </div>
+  <div class="log" id="log" aria-live="off"></div>
+  <div class="pbar"><span id="pres">—</span><button id="rerun" data-en="Rerun">Relancer</button></div>
 </div>
 </div></section>
 
-<section id="formation" class="tint mint"><div class="w">
-<h2>Formation</h2>
-<div class="two">
-<div class="card edu">
-<div><h3>Master Expert en Systèmes d’Information</h3><p>Ecole-IT, Orléans · 10/2023 – 07/2025<br>Spécialité Data Science et Intelligence Artificielle</p></div>
-<div><h3>Ingénierie Logicielle et Développement Web</h3><p>Institut Supérieur d’Ingénierie et des Affaires, El Jadida · 10/2016 – 07/2018</p></div>
-<div><h3>Licence Ingénierie des Systèmes Informatiques</h3><p>Institut Supérieur d’Ingénierie et des Affaires, El Jadida · 10/2014 – 07/2016</p></div>
-</div>
+<section id="experience"><div class="wrap">
+<style>
+.tl{position:relative;padding-left:26px;display:grid;gap:18px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--a),var(--b),transparent)}
+.job{position:relative;padding:24px 26px}
+.job::before{content:"";position:absolute;left:-26px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--a);box-shadow:0 0 14px var(--a)}
+.job .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.job h3{font-size:20px;margin:2px 0 2px}
+.job .co{color:var(--a);font-weight:500}
+.job ul{margin:14px 0 0;padding-left:18px;color:#c3c8dc;font-size:15px}
+.job li{margin:5px 0}
+.job li::marker{color:var(--b)}
+.date{font:12px 'JetBrains Mono',monospace}
+</style>
+<div class="sec-h reveal"><small>03</small><h2 data-en="Experience">Parcours</h2></div>
+<div class="tl">
+  <article class="panel job reveal">
+    <div class="meta"><span class="date">07/2025 – 12/2025</span><span>Fontenay-sous-Bois, FR</span></div>
+    <h3 data-en="Full Stack Developer Intern">Stagiaire Développeur Full Stack</h3><div class="co">Société Générale</div>
+    <ul>
+      <li data-en="Built REST APIs in Java Spring Boot for internal apps, improving service-to-service communication.">API REST en Java Spring Boot pour des applications internes, pour fluidifier la communication entre services.</li>
+      <li data-en="Designed dynamic web interfaces with React.js for a better user experience.">Interfaces web dynamiques avec React.js pour une meilleure expérience utilisateur.</li>
+      <li data-en="Wrote unit (JUnit) and automated tests, improving reliability and maintainability.">Tests unitaires (JUnit) et automatisés : code plus fiable et plus maintenable.</li>
+      <li data-en="Set up and maintained a GitLab CI/CD pipeline, cutting deployment time and raising delivery frequency.">Pipeline GitLab CI/CD configuré et maintenu : déploiements plus rapides, livraisons plus fréquentes.</li>
+      <li data-en="Code reviews and pair programming in a multidisciplinary Agile Scrum team; GitHub Copilot for dev and docs.">Revues de code et pair programming dans une équipe Agile Scrum pluridisciplinaire ; GitHub Copilot pour le dev et la documentation.</li>
+    </ul>
+  </article>
+  <article class="panel job reveal">
+    <div class="meta"><span class="date">03/2023 – 08/2023</span><span>Casablanca, MA</span></div>
+    <h3 data-en="IT Manager">Responsable Informatique</h3><div class="co">SETREL</div>
+    <ul>
+      <li data-en="Managed and optimised the company’s IT systems, keeping teams operational.">Gestion et optimisation du système informatique, continuité opérationnelle des équipes.</li>
+      <li data-en="Resolved critical incidents, improving availability and overall performance.">Résolution d’incidents critiques : meilleure disponibilité et performance globale.</li>
+      <li data-en="Tracked technical needs and coordinated interventions.">Suivi des besoins techniques et coordination des interventions.</li>
+    </ul>
+  </article>
+  <article class="panel job reveal">
+    <div class="meta"><span class="date">04/2018 – 09/2018</span><span>Casablanca, MA</span></div>
+    <h3 data-en="Full Stack Developer — final-year internship">Développeur Full Stack — stage de fin d’études</h3><div class="co">NextApps</div>
+    <ul>
+      <li data-en="Delivered a complete hotel-management web app: Java EE, Spring Boot and Spring Security on the back, Angular on the front.">Application web complète de gestion hôtelière : Java JEE, Spring Boot et Spring Security côté back, Angular côté front.</li>
+      <li data-en="Built booking, room and customer management features.">Fonctionnalités de gestion des réservations, chambres et clients.</li>
+    </ul>
+  </article>
+  <article class="panel job reveal">
+    <div class="meta"><span class="date">07/2017 – 08/2017</span><span>Casablanca, MA</span></div>
+    <h3 data-en="Developer Intern">Stagiaire Développeur</h3><div class="co">Office Chérifien des Phosphates</div>
+    <ul>
+      <li data-en="Built an intern-management app (Spring Boot / Angular), from design to production.">Application de gestion des stagiaires (Spring Boot / Angular), de la conception à la mise en production.</li>
+    </ul>
+  </article>
 </div>
 </div></section>
 
-<section id="competences"><div class="w">
-<h2>Compétences</h2>
-<div class="grid">
-<div class="card"><h3>Backend</h3><ul class="chips k1"><li>Java</li><li>Java JEE</li><li>Spring Boot</li><li>Spring Security</li><li>API REST</li><li>Python</li></ul></div>
-<div class="card"><h3>Frontend</h3><ul class="chips k2"><li>Angular</li><li>React</li><li>TypeScript</li><li>JavaScript</li></ul></div>
-<div class="card"><h3>Bases de données</h3><ul class="chips k3"><li>MySQL</li><li>PostgreSQL</li></ul></div>
-<div class="card"><h3>DevOps</h3><ul class="chips k4"><li>Docker</li><li>CI/CD</li><li>Jenkins</li><li>Git</li></ul></div>
-<div class="card"><h3>IA et outils</h3><ul class="chips k5"><li>GitHub Copilot</li><li>Claude</li><li>OpenCV</li></ul></div>
+<section id="skills"><div class="wrap">
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.sk{padding:22px;transform-style:preserve-3d}
+.sk h3{font:600 12px 'JetBrains Mono',monospace;color:var(--a);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s}
+.chips span:hover{border-color:var(--b);transform:translateY(-2px)}
+</style>
+<div class="sec-h reveal"><small>04</small><h2 data-en="Skills">Compétences</h2></div>
+<div class="skills">
+  <div class="panel sk tilt reveal"><h3>Backend</h3><div class="chips"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>API REST</span><span>Java JEE</span></div></div>
+  <div class="panel sk tilt reveal"><h3>Frontend</h3><div class="chips"><span>Angular</span><span>React</span><span>TypeScript</span><span>JavaScript</span></div></div>
+  <div class="panel sk tilt reveal"><h3 data-en="Databases">Bases de données</h3><div class="chips"><span>MySQL</span><span>PostgreSQL</span></div></div>
+  <div class="panel sk tilt reveal"><h3>DevOps</h3><div class="chips"><span>Docker</span><span>CI/CD</span><span>Jenkins</span><span>GitLab</span><span>Git</span></div></div>
+  <div class="panel sk tilt reveal"><h3 data-en="AI &amp; tools">IA &amp; outils</h3><div class="chips"><span>GitHub Copilot</span><span>Claude</span><span>Python</span><span>OpenCV</span></div></div>
+  <div class="panel sk tilt reveal"><h3>Soft skills</h3><div class="chips"><span data-en="Teamwork">Travail en équipe</span><span data-en="Communication">Communication</span><span data-en="Adaptability">Adaptabilité</span><span data-en="Analytical mind">Esprit d’analyse</span><span data-en="Fast learner">Apprentissage rapide</span></div></div>
 </div>
 </div></section>
 
-<section id="savoir-etre" class="tint sun"><div class="w">
-<h2>Savoir-être et centres d’intérêt</h2>
-<div class="grid">
-<div class="card"><h3>Savoir-être</h3><ul class="chips k4"><li>Travail en équipe</li><li>Communication</li><li>Adaptabilité</li><li>Esprit d’analyse</li><li>Apprentissage rapide</li></ul></div>
-<div class="card"><h3>Centres d’intérêt</h3><ul class="chips k4"><li>Musique</li><li>Gaming</li><li>Voyage</li></ul></div>
+<section id="projects"><div class="wrap">
+<style>
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;perspective:1100px}
+.pj{padding:24px;min-height:220px;display:flex;flex-direction:column;gap:10px;transform-style:preserve-3d;transition:transform .15s,border-color .3s;will-change:transform}
+.pj:hover{border-color:var(--a)}
+.pj .ico{font:600 12px 'JetBrains Mono',monospace;color:var(--b)}
+.pj h3{font-size:19px;line-height:1.25;transform:translateZ(30px)}
+.pj p{color:#bfc4d9;font-size:14.5px;transform:translateZ(18px)}
+.pj .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;transform:translateZ(24px)}
+.pj .tags span{font:11px 'JetBrains Mono',monospace;color:var(--a);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+</style>
+<div class="sec-h reveal"><small>05</small><h2 data-en="Projects">Projets</h2></div>
+<div class="projects">
+  <article class="panel pj tilt reveal"><span class="ico">01 / AI</span><h3 data-en="Health AI — tumour detection">IA Santé — détection de tumeurs</h3><p data-en="Deep-learning model to detect lung tumours.">Modèle de deep learning pour détecter des tumeurs pulmonaires.</p><div class="tags"><span>Python</span><span>Deep Learning</span></div></article>
+  <article class="panel pj tilt reveal"><span class="ico">02 / CV</span><h3 data-en="Real-time accident detection">Détection d’accidents en temps réel</h3><p data-en="YOLOv8 / CNN model spotting accidents in real time.">Modèle YOLOv8 / CNN pour détecter des accidents en temps réel.</p><div class="tags"><span>Python</span><span>OpenCV</span><span>YOLOv8</span></div></article>
+  <article class="panel pj tilt reveal"><span class="ico">03 / ML</span><h3 data-en="Sports prediction">Prédiction sportive</h3><p data-en="Machine learning (Random Forest) applied to predicting match results.">Machine learning (Random Forest) appliqué à la prédiction de résultats sportifs.</p><div class="tags"><span>Python</span><span>Random Forest</span></div></article>
+  <article class="panel pj tilt reveal"><span class="ico">04 / WEB</span><h3 data-en="Stock management">Gestion de stock</h3><p data-en="Full-stack app with a secured Spring Boot back end and an Angular front end.">Application full stack : back Spring Boot sécurisé, front Angular.</p><div class="tags"><span>Java JEE</span><span>Spring Security</span><span>Angular</span></div></article>
 </div>
 </div></section>
 
-<section id="projets" class="tint"><div class="w">
-<h2>Projets personnels</h2>
-<div class="proj">
-<div class="card"><h3>IA Santé : détection de tumeurs</h3><p>Modèle de deep learning qui détecte les tumeurs pulmonaires.</p><ul class="chips"><li>Python</li><li>Deep learning</li></ul></div>
-<div class="card"><h3>Détection d’accidents en temps réel</h3><p>Modèle YOLOv8 / CNN qui repère les accidents dans un flux vidéo.</p><ul class="chips"><li>Python</li><li>OpenCV</li><li>YOLOv8</li></ul></div>
-<div class="card"><h3>Prédiction sportive</h3><p>Prédiction de résultats sportifs avec un modèle Random Forest.</p><ul class="chips"><li>Machine Learning</li><li>Random Forest</li></ul></div>
-<div class="card"><h3>Gestion de stock</h3><p>Application web de gestion de stock avec API sécurisée.</p><ul class="chips"><li>Java JEE</li><li>Spring Boot</li><li>Angular</li></ul></div>
+<section id="education"><div class="wrap">
+<style>
+.edu{display:grid;gap:14px}
+.ed{padding:20px 24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.ed h3{font-size:17px}.ed p{color:var(--mut);font-size:14px}
+</style>
+<div class="sec-h reveal"><small>06</small><h2 data-en="Education">Formation</h2></div>
+<div class="edu">
+  <div class="panel ed reveal"><div><h3 data-en="Master’s in Information Systems — Data Science &amp; AI">Master expert en Systèmes d’Information — Data Science &amp; IA</h3><p>Ecole-IT, Orléans</p></div><span class="date mono">10/2023 – 07/2025</span></div>
+  <div class="panel ed reveal"><div><h3 data-en="Software Engineering &amp; Web Development">Ingénierie Logicielle et Développement Web</h3><p>ISGA, El Jadida</p></div><span class="date mono">10/2016 – 07/2018</span></div>
+  <div class="panel ed reveal"><div><h3 data-en="Bachelor’s in Computer Systems Engineering">Licence Ingénierie des Systèmes Informatiques</h3><p>ISGA, El Jadida</p></div><span class="date mono">10/2014 – 07/2016</span></div>
 </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="w">
-<h2>Travaillons ensemble</h2>
-<p>Je cherche un poste de développeur Full Stack. Écrivez-moi, je réponds vite.</p>
-<div class="btns"><a class="btn a" href="mailto:tiraoui.naoufal93@gmail.com">tiraoui.naoufal93@gmail.com</a><a class="btn b" href="https://www.linkedin.com/in/naoufal-tiraoui" target="_blank" rel="noopener">Profil LinkedIn</a></div>
+<section id="contact"><div class="wrap">
+<style>
+.contact{padding:44px 28px;text-align:center}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--mut);max-width:32em;margin:0 auto 24px}
+.mail{display:inline-block;font:600 clamp(16px,3.4vw,24px) 'JetBrains Mono',monospace;color:var(--a);text-decoration:none;border-bottom:1px solid currentColor;word-break:break-all}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.row button{cursor:pointer;font:inherit}
+.cp{font:12px 'JetBrains Mono',monospace;color:var(--ok);height:18px;margin-top:10px}
+</style>
+<div class="panel contact reveal">
+  <small class="mono" style="color:var(--a)">07</small>
+  <h2 data-en="Let’s talk">Parlons-en</h2>
+  <p data-en="Open to full-stack Java / Angular / React opportunities.">Ouvert aux opportunités Full Stack Java / Angular / React.</p>
+  <a class="mail" id="mail" href="mailto:tiraoui.naoufal93@gmail.com">tiraoui.naoufal93@gmail.com</a>
+  <div class="row">
+    <button class="btn" id="copy" data-en="Copy email">Copier l’email</button>
+    <a class="btn" href="https://linkedin.com/in/naoufal-tiraoui" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="cp" id="cp"></div>
+</div>
 </div></section>
 </main>
-<footer><div class="w">© 2026 Naoufal Tiraoui</div></footer>
+
+<footer>
+<style>
+footer{padding:50px 22px 40px;text-align:center;color:var(--mut);font:12px 'JetBrains Mono',monospace}
+</style>
+<span data-en="Handmade with HTML, CSS, JS and Three.js">Fait main en HTML, CSS, JS et Three.js</span> · © 2026 Naoufal Tiraoui
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(function(){var r=document.documentElement,b=document.getElementById('theme');
-b.addEventListener('click',function(){var d=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',d==='dark'?'light':'dark');});})();
+/* ---------- i18n FR/EN ---------- */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-en]'));
+  els.forEach(function(e){e.setAttribute('data-fr',e.innerHTML)});
+  var lang='fr';
+  try{lang=localStorage.getItem('lang')==='en'?'en':'fr'}catch(e){}
+  function apply(l){
+    lang=l;document.documentElement.lang=l;
+    els.forEach(function(e){e.innerHTML=l==='en'?e.getAttribute('data-en'):e.getAttribute('data-fr')});
+    document.getElementById('lang').textContent=l==='en'?'FR':'EN';
+    document.title=l==='en'?'Naoufal Tiraoui — Full Stack Developer':'Naoufal Tiraoui — Développeur Full Stack';
+    try{localStorage.setItem('lang',l)}catch(e){}
+    window.dispatchEvent(new Event('langchange'));
+  }
+  document.getElementById('lang').onclick=function(){apply(lang==='fr'?'en':'fr')};
+  window.__lang=function(){return lang};
+  if(lang==='en')apply('en');
+})();
+
+/* ---------- reveal on scroll ---------- */
+(function(){
+  var r=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  r.forEach(function(e,i){e.style.transitionDelay=(i%3)*70+'ms';io.observe(e)});
+})();
+
+/* ---------- 3D tilt cards ---------- */
+(function(){
+  if(matchMedia('(hover:none)').matches)return;
+  document.querySelectorAll('.tilt').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      c.style.transform='perspective(900px) rotateY('+x*12+'deg) rotateX('+-y*12+'deg) translateZ(6px)';
+    });
+    c.addEventListener('mouseleave',function(){c.style.transform=''});
+  });
+})();
+
+/* ---------- copy email ---------- */
+document.getElementById('copy').onclick=function(){
+  var cp=document.getElementById('cp'),en=window.__lang()==='en';
+  try{navigator.clipboard.writeText('tiraoui.naoufal93@gmail.com').then(function(){cp.textContent=en?'Copied ✓':'Copié ✓'},function(){cp.textContent=en?'Select the address above':'Sélectionne l’adresse ci-dessus'})}
+  catch(e){cp.textContent=en?'Select the address above':'Sélectionne l’adresse ci-dessus'}
+};
+
+/* ---------- CI/CD pipeline demo ---------- */
+(function(){
+  var stages=[].slice.call(document.querySelectorAll('.stage')),log=document.getElementById('log'),
+      btn=document.getElementById('rerun'),res=document.getElementById('pres'),busy=false,
+      fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var data=[
+    {d:2.8,l:['<span class="k">$</span> mvn -B clean package','[INFO] Compiling 142 source files','[INFO] Packaging api-service.jar','<span class="ok">[INFO] BUILD SUCCESS</span>']},
+    {d:4.1,l:['<span class="k">$</span> mvn verify','[INFO] Running JUnit tests…','[INFO] Tests run: 86, Failures: 0, Errors: 0','<span class="ok">[INFO] All tests passed</span>']},
+    {d:3.2,l:['<span class="k">$</span> docker build -t api-service .','[CI] Pushing image to registry','[CI] Rolling out to environment','<span class="ok">[CI] Deployment healthy</span>']}
+  ];
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,fast?0:ms)})};
+  function line(h){var p=document.createElement('div');p.innerHTML=h;log.appendChild(p);while(log.children.length>8)log.removeChild(log.firstChild)}
+  function reset(){stages.forEach(function(s){s.className='stage';s.querySelector('.st').textContent='—';s.querySelector('.bar b').style.width='0';s.querySelector('.dur').textContent='—'});log.innerHTML='';res.textContent='—'}
+  async function run(){
+    if(busy)return;busy=true;btn.disabled=true;reset();
+    for(var i=0;i<3;i++){
+      var s=stages[i],b=s.querySelector('.bar b'),st=s.querySelector('.st');
+      s.classList.add('run');st.textContent='RUNNING';
+      for(var j=0;j<data[i].l.length;j++){line(data[i].l[j]);b.style.transition='width '+(fast?0:.35)+'s';b.style.width=((j+1)/data[i].l.length*100)+'%';await wait(420)}
+      s.className='stage ok';st.textContent='PASSED';s.querySelector('.dur').textContent=data[i].d.toFixed(1)+'s';
+    }
+    var en=window.__lang()==='en';
+    res.textContent=(en?'Pipeline passed · deployed in ':'Pipeline réussi · déployé en ')+'10.1s';
+    btn.disabled=false;busy=false;
+  }
+  btn.onclick=run;
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});
+  io.observe(document.getElementById('pipe'));
+})();
+
+/* ---------- Three.js scene ---------- */
+(function(){
+  var canvas=document.getElementById('gl'),renderer;
+  if(!window.THREE){canvas.style.display='none';return}
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){canvas.style.display='none';return}
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x07080d,.028);
+  var cam=new THREE.PerspectiveCamera(60,1,.1,200);cam.position.set(0,0,9);
+  var A=0x2dd4bf,B=0x8b5cf6;
+
+  /* hero core: wireframe icosahedron + inner octahedron */
+  var core=new THREE.Group();scene.add(core);
+  var ico=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.2,1)),new THREE.LineBasicMaterial({color:A,transparent:true,opacity:.75}));
+  var oct=new THREE.Mesh(new THREE.OctahedronGeometry(1.15),new THREE.MeshBasicMaterial({color:B,wireframe:true,transparent:true,opacity:.9}));
+  core.add(ico,oct);
+
+  /* particle field along the whole flight path */
+  var N=2200,pos=new Float32Array(N*3),col=new Float32Array(N*3),ca=new THREE.Color(A),cb=new THREE.Color(B);
+  for(var i=0;i<N;i++){
+    pos[i*3]=(Math.random()-.5)*46;pos[i*3+1]=(Math.random()-.5)*34;pos[i*3+2]=10-Math.random()*130;
+    var c=ca.clone().lerp(cb,Math.random());col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+  }
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
+  scene.add(pts);
+
+  /* waypoints: shapes you fly past while scrolling */
+  var geos=[new THREE.BoxGeometry(2.2,2.2,2.2),new THREE.TorusKnotGeometry(1.1,.32,90,12),new THREE.TetrahedronGeometry(1.8),new THREE.TorusGeometry(1.5,.12,10,60),new THREE.DodecahedronGeometry(1.5),new THREE.ConeGeometry(1.3,2.6,5),new THREE.OctahedronGeometry(1.6)];
+  var way=[];
+  geos.forEach(function(g,i){
+    var m=new THREE.LineSegments(new THREE.WireframeGeometry(g),new THREE.LineBasicMaterial({color:i%2?B:A,transparent:true,opacity:.6}));
+    m.position.set((i%2?1:-1)*(4.2+Math.random()*2),(Math.random()-.5)*5,-12-i*14);
+    m.userData.s=.2+Math.random()*.3;scene.add(m);way.push(m);
+  });
+
+  var mx=0,my=0,prog=0,cur=0,W=1,H=1;
+  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;prog=h>0?scrollY/h:0}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function size(){
+    W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+    core.position.x=W>800?3.4:0;core.position.y=W>800?0:2.4;core.scale.setScalar(W>800?1:.7);
+  }
+  addEventListener('resize',size);size();
+
+  var t0=performance.now(),run=true;
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)loop()});
+  function loop(){
+    if(!run)return;requestAnimationFrame(loop);
+    var t=(performance.now()-t0)/1000;
+    cur+=(prog-cur)*.06;
+    var z=9-cur*118;
+    cam.position.z=z;
+    cam.position.x+=(mx*2.2-cam.position.x)*.05;
+    cam.position.y+=(-my*1.6-cam.position.y)*.05;
+    cam.lookAt(mx*.8,-my*.6,z-10);
+    if(!reduce){
+      ico.rotation.y=t*.18;ico.rotation.x=t*.09;oct.rotation.y=-t*.4;oct.rotation.z=t*.25;
+      core.position.y+=Math.sin(t)*.002;
+      pts.rotation.z=t*.004;
+      way.forEach(function(m,i){m.rotation.x=t*m.userData.s;m.rotation.y=t*m.userData.s*.8});
+    }
+    /* core stays near the start; fade as we leave the hero */
+    var f=Math.max(0,1-cur*7);ico.material.opacity=.75*f;oct.material.opacity=.9*f;
+    renderer.render(scene,cam);
+  }
+  loop();
+})();
 </script>
-</body>
+</head>
 </html>
